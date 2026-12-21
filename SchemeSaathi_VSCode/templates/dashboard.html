@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block page_title %}Overview dashboard{% endblock %}{% block content %}
+<div class="welcome-row"><div><h3>Good day, {{ admin_name }} 👋</h3><p class="muted">Here is the latest activity across Scheme Saathi.</p></div><span class="live-label"><i></i> DATABASE CONNECTED</span></div>
+<div class="stats-grid">
+<div class="stat-card"><span class="stat-icon green">♙</span><p>Registered citizens</p><h2 id="totalCitizens">0</h2><small>Citizen profiles created</small></div>
+<div class="stat-card"><span class="stat-icon blue">☎</span><p>Total calls initiated</p><h2 id="totalCalls">0</h2><small>All recorded call attempts</small></div>
+<div class="stat-card"><span class="stat-icon purple">✓</span><p>Completed calls</p><h2 id="completedCalls">0</h2><small>Completed call records</small></div>
+<div class="stat-card"><span class="stat-icon orange">✉</span><p>SMS delivered</p><h2 id="smsDelivered">0</h2><small><span id="smsTotal">0</span> SMS records in total</small></div>
+</div>
+<div class="two-col">
+<section class="panel"><div class="panel-heading"><div><h3>Call achievement</h3><p class="muted">Current totals from the database</p></div><span class="tag">LIVE DATA</span></div>
+<div class="achievement"><div><strong id="achievementPercent">0%</strong><span>completed</span></div><div class="progress"><span id="achievementBar"></span></div><div class="legend"><span>Completed <b id="legendCompleted">0</b></span><span>Pending <b id="legendPending">0</b></span><span>Failed / missed <b id="legendFailed">0</b></span></div></div>
+</section>
+<section class="panel"><div class="panel-heading"><div><h3>Call duration</h3><p class="muted">Combined duration of completed calls</p></div><span class="stat-icon green">◷</span></div><div class="duration-number" id="totalDuration">0 min 0 sec</div><p class="muted small">Duration is calculated from call start and end timestamps.</p></section>
+</div>
+<section class="panel"><div class="panel-heading"><div><h3>Quick actions</h3><p class="muted">Manage the main Scheme Saathi workflows.</p></div></div><div class="quick-grid">
+<a class="quick-action" href="{{ url_for('citizens_page') }}"><b>＋</b><span><strong>Register citizen</strong><small>Create a citizen profile</small></span>→</a>
+<a class="quick-action" href="{{ url_for('calls_page') }}"><b>☎</b><span><strong>Call management</strong><small>View and track call records</small></span>→</a>
+<a class="quick-action" href="{{ url_for('schemes_page') }}"><b>▤</b><span><strong>Scheme directory</strong><small>View available scheme records</small></span>→</a>
+<a class="quick-action" href="{{ url_for('sms_page') }}"><b>✉</b><span><strong>SMS tracking</strong><small>Review message status</small></span>→</a>
+</div></section>
+<div class="notice">Prototype notice: call and SMS actions are simulated. No real phone call or SMS is placed or sent by this project yet.</div>
+{% endblock %}{% block scripts %}<script>loadStats(); setInterval(loadStats, 10000);</script>{% endblock %}

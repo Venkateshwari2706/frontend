@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block page_title %}SMS management{% endblock %}{% block content %}
+<div class="page-intro"><div><h3>SMS delivery tracking</h3><p class="muted">Review the message record associated with each call.</p></div></div>
+<div class="notice">“Not sent (demo)” means the prototype has stored the message text only. Actual delivery status requires an SMS provider and its delivery callback.</div>
+<section class="panel"><div class="panel-heading"><h3>Message history</h3><button class="btn secondary" onclick="loadSms()">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>SMS ID</th><th>Citizen ID</th><th>Citizen</th><th>Call ID</th><th>Message</th><th>Created at</th><th>Delivery status</th></tr></thead><tbody id="smsRows"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></section>
+{% endblock %}{% block scripts %}<script>loadSms();</script>{% endblock %}

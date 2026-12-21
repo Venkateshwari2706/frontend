@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block page_title %}AI call summaries{% endblock %}{% block content %}
+<div class="page-intro"><div><h3>Call summaries</h3><p class="muted">Review the saved conversation summary and follow-up guidance.</p></div></div>
+<div class="notice">Current summaries are demo-generated placeholders. Connect speech recognition and an AI summarisation service to generate real summaries from consented calls.</div>
+<div id="summaryCards" class="stack"><div class="panel">Loading summaries...</div></div>
+{% endblock %}{% block scripts %}<script>loadSummaries();</script>{% endblock %}

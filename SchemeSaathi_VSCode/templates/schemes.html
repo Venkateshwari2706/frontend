@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block page_title %}Government schemes{% endblock %}{% block content %}
+<div class="page-intro"><div><h3>Scheme directory</h3><p class="muted">Prototype scheme catalogue with eligibility, documents and office guidance.</p></div></div>
+<div class="notice">The entries below are illustrative sample records, not verified live government scheme information. Replace each rule and source with current official information before advising citizens.</div>
+<div id="schemeCards" class="scheme-grid"><div class="panel">Loading scheme records...</div></div>
+{% endblock %}{% block scripts %}<script>loadSchemes();</script>{% endblock %}
